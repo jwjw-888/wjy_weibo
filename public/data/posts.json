@@ -17,7 +17,20 @@
       "pics": [],
       "video": null,
       "repost": true,
-      "avatar": "avatars/4c35efacly8igeu5j4h5kj20u00u0tbd.jpg"
+      "avatar": "avatars/4c35efacly8igeu5j4h5kj20u00u0tbd.jpg",
+      "rt": {
+        "user": "陈鑫海Ocean",
+        "url": "https://weibo.com/5262573276/RtAWW2qXl",
+        "time": "2026-11-29T02:21:00.000Z",
+        "text": "#古乐风华录今日开播# 古音回响，乐灵赴约。今日开播，少熠邀你共赴风华！#古乐风华录#",
+        "pics": [
+          {
+            "src": "img/rtaww2qxl-poster.jpg",
+            "nolink": true,
+            "r2": false
+          }
+        ]
+      }
     },
     {
       "id": "RbNSbB3yF",
