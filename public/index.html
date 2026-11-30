@@ -16,8 +16,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="谨言微博">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="data-size" content="44194,1514388">
-<meta name="site-build" content="2026-11-30-42">
+<meta name="data-size" content="46140,1530770">
+<meta name="site-build" content="2026-11-30-43">
 <style>
 /* Layout: Weibo-style feed — profile card on top, filter tabs, white post cards with action bar */
 :root{
@@ -412,7 +412,8 @@ function postHtml(p, q) {
   if (p.region) meta.push(`<span>${T("发布于 " + esc(p.region), "posted in " + esc(REGION_EN[p.region] || p.region))}</span>`);
   let rt = "";
   if (p.rt) {
-    const who = p.rt.url ? `<a class="rtwho" href="${p.rt.url}" target="_blank" rel="noopener noreferrer">@${esc(p.rt.user)}</a>` : `<span class="rtwho">@${esc(p.rt.user)}</span>`;
+    const rtName = esc((EN && p.rt.userEn) || p.rt.user);
+    const who = p.rt.url ? `<a class="rtwho" href="${p.rt.url}" target="_blank" rel="noopener noreferrer">@${rtName}</a>` : `<span class="rtwho">@${rtName}</span>`;
     rt = `<div class="rt"><div class="text">${who}${T("：", ": ")}${rich(tp(p).r || p.rt.text, q)}</div>${picsHtml({...p.rt, _vt: tp(p).rv})}${p.rt.time ? `<div class="rtime">${wbTime(p.rt.time)}</div>` : ""}</div>`;
   }
   const acts = p.archive ? "" : `<div class="acts"><span>${ICON.rt}${p.reposts ? num(p.reposts) : T("转发", "Repost")}</span><span>${ICON.cm}${p.comments ? num(p.comments) : T("评论", "Comment")}</span><span>${ICON.lk}${p.likes ? num(p.likes) : T("赞", "Like")}</span></div>`;
