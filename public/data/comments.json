@@ -968,6 +968,35 @@
     "author": [
       {
         "comment": {
+          "id": "manual-jiuyue-1",
+          "user": "Sept_久玥",
+          "uid": "7854115581",
+          "avatar": "manual_jiuyue",
+          "time": "2026-09-09T10:48:00.000Z",
+          "text": "姐姐我们刚刚和校草牵手了哦",
+          "likes": 186,
+          "pics": [
+            "manual_jiuyue_grass.jpg"
+          ],
+          "region": "山东"
+        },
+        "replies": [
+          {
+            "id": "manual-author-jiuyue-1",
+            "user": "吴谨言",
+            "uid": "1278603180",
+            "avatar": "4c35efacly8igeu5j4h5kj20u00u0tbd",
+            "time": "2026-09-09T11:17:00.000Z",
+            "text": "🎋🎋🎋",
+            "likes": 0,
+            "pics": [],
+            "region": "北京"
+          }
+        ],
+        "isAuthorComment": false
+      },
+      {
+        "comment": {
           "id": "5341308944122583",
           "user": "阮卿卿苍天鉴忠奸",
           "uid": "7440139822",
