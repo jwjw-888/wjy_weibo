@@ -16,8 +16,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="谨言微博">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="data-size" content="45521,1511586">
-<meta name="site-build" content="2026-11-27-17">
+<meta name="data-size" content="43047,1512745">
+<meta name="site-build" content="2026-11-30-15">
 <style>
 /* Layout: Weibo-style feed — profile card on top, filter tabs, white post cards with action bar */
 :root{
@@ -418,7 +418,7 @@ function postHtml(p, q) {
   const acts = p.archive ? "" : `<div class="acts"><span>${ICON.rt}${p.reposts ? num(p.reposts) : T("转发", "Repost")}</span><span>${ICON.cm}${p.comments ? num(p.comments) : T("评论", "Comment")}</span><span>${ICON.lk}${p.likes ? num(p.likes) : T("赞", "Like")}</span></div>`;
   return `<article id="p-${p.id}"><div class="pbody">
     <div class="head">${p.fan ? `<img class="mini" src="avatars/u/${esc(p.fan.avatar)}.jpg" alt="" loading="lazy">` : p.coop ? `<div class="coava">${p.coop.map(u => u.avatar ? `<img class="mini" src="avatars/u/${esc(u.avatar)}.jpg" alt="" loading="lazy">` : `<img class="mini" src="${esc(p.avatar)}" alt="" loading="lazy">`).join("")}</div>` : p.avatar ? `<img class="mini" src="${esc(p.avatar)}" alt="" loading="lazy">` : '<div class="mini" aria-hidden="true">言</div>'}
-      <div class="who"><div class="n">${p.fan ? esc(p.fan.user) : p.coop ? p.coop.map(u => esc(u.name === "吴谨言" ? ME() : u.name)).join(`<span class="co">${T("与", " & ")}</span>`) + `<span class="co">${T("的共创微博", " · co-created post")}</span>` : ME()}${p.top ? `<span class="top-tag">${T("置顶", "Pinned")}</span>` : ""}</div><div class="t">${meta.join("")}</div></div>
+      <div class="who"><div class="n">${p.fan ? esc(p.fan.user) : p.coop ? p.coop.map(u => esc(u.name === "吴谨言" ? ME() : u.name)).join(`<span class="co">${T("与", " & ")}</span>`) + `<span class="co">${T("的共创微博", " · co-created post")}</span>` : ME()}${p.top ? `<span class="top-tag">${T("置顶", "Pinned")}</span>` : ""}${p.repost ? `<span class="top-tag">${T("转发", "Repost")}</span>` : ""}</div><div class="t">${meta.join("")}</div></div>
       ${p.url && (p.cmtOn || Date.now() - Date.parse(p.time) < HALF_YEAR) ? `<a class="ext" href="${p.url}" target="_blank" rel="noopener noreferrer">${T("原微博", "Original")} ↗</a>` : ""}${backupUrl(p) ? `<a class="ext" href="${esc(backupUrl(p))}" target="_blank" rel="noopener noreferrer">${T("大管家备份", "Fan backup")} ↗</a>` : ""}</div>
     ${p.text ? `<div class="text">${rich(tp(p).t || p.text, q)}</div>` : ""}
     ${picsHtml(p.rt && p.video && p.rt.video && p.rt.video.cover === p.video.cover ? {...p, skipVideo: true, _vt: tp(p).v} : {...p, _vt: tp(p).v})}${rt}
@@ -498,8 +498,8 @@ function renderFeed() {
     if (MSEL.size && !MSEL.has(monthKey(p.time))) return false;
     // 超话空降的帖子只在「超话空降」里显示，不和微博混在一起
     if ((filter === "ch") !== !!p.ch) return false;
-    if (filter === "orig" && p.rt) return false;
-    if (filter === "rt" && !p.rt) return false;
+    if (filter === "orig" && (p.rt || p.repost)) return false;
+    if (filter === "rt" && !p.rt && !p.repost) return false;
     if (filter === "pic" && !(p.pics.some(x => !x.isVideo) || (p.rt && p.rt.pics.length))) return false;
     if (filter === "video" && !(p.video || p.pics.some(x => x.isVideo) || (p.rt && p.rt.video))) return false;
     if (filter === "essay" && !p.essay) return false;
