@@ -182,3 +182,7 @@
 - 流程：在仓库根目录 `python3 tools/en/extract.py`（产生 src-00.json）→ 逐条翻译，写成 en-00.json（key 相同）→ 到 tools/en 执行 `python3 merge.py` → 回到根目录 `python3 tools/en/build.py`，确认输出 `missing 0`。之后删掉 en-*.json、src-*.json，只提交 tools/en/tr.json、public/data/en.json。
 - 翻译规则看 tools/en/glossary.md（剧名先查官方英文名，查不到保留中文；「XX姐」译成 Sis XX）。
 - 翻译要通顺自然，不要加原文没有的内容。
+
+## 暂时不抓的留言者（2026-11-30 用户定）
+- perounce7（uid 见 comments.json 的 perounce7 条目）：最近留言较多，接下来的 5 篇备份都不要抓取他的留言（不纳入粉丝精选）。
+- 计数：5 篇（每完成一篇备份就减 1，减到 0 后恢复正常规则）。
