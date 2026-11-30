@@ -7,6 +7,7 @@
 - 「XX姐」（名字+姐）一律翻成 Sis XX（用户 2026-11-27 定）：静姐 Sis Xiaojing。
 
 ## 剧名对照（来源：Wikipedia / MyDramaList / 官方海报）
+古乐风华录 Ode to Ancient Melodies（MyDramaList；新华网报道用此译名）
 延禧攻略 Story of Yanxi Palace | 墨雨云间 The Double | 皓镧传 The Legend of Haolan | 凤不栖 Nirvana in Flames
 刀笔娘子 Legally Ladies | 御廷谣（拍摄时剧名江山为聘）Royal Betrothal | 春花焰（原名春花厌）Kill Me Love Me | 尚食 Royal Feast | 传家 Legacy
 正青春 Fighting Youth | 青春创世纪 Something Just Like This | 我的砍价女王 My Bargain Queen | 幸福还会来敲门 Knock on the Happiness Door

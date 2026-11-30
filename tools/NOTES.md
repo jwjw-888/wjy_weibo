@@ -176,3 +176,9 @@
   - 每天晚上 8:48（台北）有排程任务自动检查（需用户电脑开着 Claude 桌面版）。
 - 微博不显示关注时间，只能从前后账号推算大概时间段。
 - `tools/stats.json`：每次更新记一笔（日期、粉丝数 followers、关注数 following、微博数），来自 `/ajax/profile/info?uid=1278603180`。主页显示的关注数（556）比关注列表的 total（547）多，可能有隐藏的，两个都记。回报时说粉丝数增减多少。
+
+## 英文版翻译（2026-11-30 用户定，必做）
+- 每次备份新贴文、转发的引用原帖、新留言（粉丝、吴谨言回复、艺人）之后，**必须同时补英文翻译**，不可以漏掉。
+- 流程：在仓库根目录 `python3 tools/en/extract.py`（产生 src-00.json）→ 逐条翻译，写成 en-00.json（key 相同）→ 到 tools/en 执行 `python3 merge.py` → 回到根目录 `python3 tools/en/build.py`，确认输出 `missing 0`。之后删掉 en-*.json、src-*.json，只提交 tools/en/tr.json、public/data/en.json。
+- 翻译规则看 tools/en/glossary.md（剧名先查官方英文名，查不到保留中文；「XX姐」译成 Sis XX）。
+- 翻译要通顺自然，不要加原文没有的内容。
