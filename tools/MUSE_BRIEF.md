@@ -25,6 +25,13 @@
 8. perounce7 的留言暂时不抓（用户 2026-11-30 定，计数见 NOTES.md）。
 9. 优先挑选的粉丝（仍要符合内容标准）：某的七姐、bucciarati927、别演了拉到了、你吃过杏仁豆腐吗、纽雯、给你点儿甜头1、严厉厉养成日记、绝世小盐Y、紫沫纤云、嗑盐飞升、流非花、123小婷姐、浣熊要卿卿要抱抱、夏天味的橙子y。
 
+## 三之零、图片原图存进 R2
+1. 每张图都要有原图存在 R2 bucket `jwjw`，路径与 posts.json 的 src 相同（例如 img/xxx.jpg），网站的「查看原图」才能连到 R2。
+2. 方法一（网站自带）：worker 的 `POST /r2-archive/<路径>`（例如 /r2-archive/img/xxx.jpg），会从微博图床抓原图存进 R2。只接受 posts.json 里已有的图片。存好后，把该图的 `r2: false` 拿掉。
+3. 方法二（仓库脚本）：tools/archive_originals.py，需要环境变量 R2_ENDPOINT_URL、R2_ACCESS_KEY_ID、R2_SECRET_ACCESS_KEY、R2_BUCKET_NAME。已存在的会跳过，结果写入 tools/archive_report.json。可用 --dry-run 先看数量。
+4. 不要把原图放进 GitHub 仓库，只放缩图（public/thumbs/）。
+5. 没有原图网址的（用户手动换的缩图）跳过，按「用户上传的替换图片」的规则处理。
+
 ## 三、显示与链接
 1. 「原微博」只显示半年内的微博（网页自动计算）。超过半年、盐圈大管家备份过的，在 posts.json 设 `backup` = 大管家网址，显示「大管家备份 ↗」。
 2. 同日同内容的盐圈转载，每张图的 alt 写盐圈对应图的 sinaimg 网址。图片顺序可能不同，要按画面比对，不能照顺序。
