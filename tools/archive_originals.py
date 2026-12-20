@@ -39,13 +39,16 @@ HEADERS = {
 }
 
 
-def load_items():
-    """回传 [(key, orig_url)]，key 就是 posts.json 的 src，例如 img/xxx.jpg。"""
+def load_items(only_backup=False):
+    """回传 [(key, orig_url)]，key 就是 posts.json 的 src，例如 img/xxx.jpg。
+    only_backup=True 时只取有大管家备份（backup 字段）的贴文。"""
     data = json.loads(POSTS.read_text(encoding="utf-8"))
     posts = data["posts"] if isinstance(data, dict) else data
     seen = set()
     items = []
     for p in posts:
+        if only_backup and not p.get("backup"):
+            continue
         for x in p.get("pics", []):
             src = x.get("src", "")
             orig = x.get("orig", "")
@@ -107,9 +110,10 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="只列数量，不下载不上传")
     ap.add_argument("--limit", type=int, default=0, help="最多处理几张（0 = 全部）")
     ap.add_argument("--delay", type=float, default=0.3, help="每张之间的秒数")
+    ap.add_argument("--only-backup", action="store_true", help="只存大管家备份过的贴文（有 backup 字段）")
     args = ap.parse_args()
 
-    items = load_items()
+    items = load_items(only_backup=args.only_backup)
     if args.limit:
         items = items[: args.limit]
     print(f"待处理 {len(items)} 张")
