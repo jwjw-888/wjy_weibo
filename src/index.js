@@ -110,6 +110,26 @@ async function liveArchive(request, env) {
   const h = new Headers(out.headers); for (const [k, v] of Object.entries(CORS)) h.set(k, v);
   return new Response(out.body, {status: out.status, headers: h});
 }
+// 直接上传 Live 原档（备份用）：PUT /r2-live-file/<fid>.mov，需要 header X-Upload-Token（Cloudflare secret LIVE_UPLOAD_TOKEN）
+async function liveFile(request, env) {
+  const o = request.headers.get("Origin") || "";
+  const C = {"Access-Control-Allow-Origin": STAGING_ORIGINS.includes(o) ? o : "https://weibo.com", "Access-Control-Allow-Methods": "PUT, GET, OPTIONS", "Access-Control-Allow-Headers": "content-type, x-upload-token"};
+  const r = (obj, status = 200) => new Response(JSON.stringify(obj), {status, headers: {...C, "content-type": "application/json; charset=utf-8", "cache-control": "no-store"}});
+  if (request.method === "OPTIONS") return new Response(null, {status: 204, headers: C});
+  if (request.method !== "PUT") return r({error: "use PUT"}, 405);
+  if (!env.LIVE_UPLOAD_TOKEN) return r({error: "upload disabled"}, 503);
+  if (request.headers.get("x-upload-token") !== env.LIVE_UPLOAD_TOKEN) return r({error: "unauthorized"}, 401);
+  const m = new URL(request.url).pathname.match(/^\/r2-live-file\/([A-Za-z0-9]+)\.mov$/);
+  if (!m) return r({error: "bad key"}, 400);
+  const len = +(request.headers.get("content-length") || 0);
+  if (len > 50 * 1024 * 1024) return r({error: "too large"}, 413);
+  const body = await request.arrayBuffer();
+  if (body.byteLength < 1000 || body.byteLength > 50 * 1024 * 1024) return r({error: "bad size", size: body.byteLength}, 400);
+  const key = "live/" + m[1] + ".mov";
+  await env.BUCKET.put(key, body, {httpMetadata: {contentType: "video/quicktime", cacheControl: "public, max-age=31536000"}});
+  return r({key, status: "saved", size: body.byteLength});
+}
+
 async function liveInner(request, env) {
   if (request.method !== "POST") return json({error: "use POST"}, 405);
   const {url} = await request.json().catch(() => ({}));
@@ -149,6 +169,7 @@ export default {
     if (url.pathname.startsWith("/staging/")) return staging(request, env, url);
     if (url.pathname === "/usage") return usage(env);
     if (url.pathname === "/r2-ig" || url.pathname.startsWith("/r2-ig/")) return igArchive(request, env, url);
+    if (url.pathname.startsWith("/r2-live-file/")) return liveFile(request, env);
     if (url.pathname === "/r2-live") return liveArchive(request, env);
     // 用户上传的替换原图：先 PUT 到暂存区，再搬到 posts.json 里标了 custom 的路径。
     if (url.pathname === "/r2-promote" && request.method === "POST") {
