@@ -101,7 +101,11 @@
 4. 原图不放进 GitHub，仓库只放缩图（public/thumbs/）。
 
 ## 十、视频与 Live 图
-1. 普通视频不下载，不存 R2。网站只保存播放网址（video.watch），点封面去看原片。
+1. 存放原则（2026-12-21 用户定）：
+   - 网站上能播放或显示的压缩版（缩图、压缩版影片、mp4）存在 GitHub（public/thumbs/、public/live/、public/video/）。
+   - 只有「查看原图／查看原始影片」连到的原始档案才存 R2（原图、Live 原始 .mov）。
+   - 普通影片预设不下载，只保存播放网址（video.watch），点封面去看原片。只有用户指定要站内播放时才下载压缩版，存到 public/video/<pid>.mp4，posts.json 的 vsrc 用相对路径 video/<pid>.mp4。
+   - 目前唯一的例外：R4xZ0jy4W 第 4 格的影片暂存在 R2（/r2-video/R4xZ0jy4W.mp4，vsrc 为完整网址），等搬进 GitHub 后改成相对路径，R2 那份保留不删。
    - 她自己的视频微博：video.watch 指向她微博的播放网址。
    - 盐圈大管家转载的视频：封面连到盐圈那条微博（via.url）。
    - 若盐圈转载的是网站上已有的她的视频微博（同一天、同内容），不另外新增，而是把盐圈网址加到原贴的 video.watch。
