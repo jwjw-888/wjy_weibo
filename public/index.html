@@ -16,8 +16,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="谨言微博">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="data-size" content="46119,1531434">
-<meta name="site-build" content="2026-12-21-59">
+<meta name="data-size" content="46119,1531505">
+<meta name="site-build" content="2026-12-21-60">
 <style>
 /* Layout: Weibo-style feed — profile card on top, filter tabs, white post cards with action bar */
 :root{
@@ -576,9 +576,9 @@ function showLb() {
   else { v.pause(); v.removeAttribute("src"); v.hidden = true; $("lbimg").hidden = false; $("lbimg").src = "thumbs/" + p.src; }
   $("lbmsg").hidden = true; $("lbalt").textContent = T("备用原图", "Backup original");
   $("lbn").textContent = lbItems.length > 1 ? `${lbIdx + 1} / ${lbItems.length}` : "";
-  $("lborig").hidden = !!p.nolink || !(p.vsrc || p.liveOrig || p.back || origUrl(p));
-  $("lborig").href = p.vsrc || p.liveOrig || p.back || origUrl(p);
-  $("lborig").textContent = (p.vsrc || p.liveOrig) ? T("查看原始影片", "View original video") : p.isVideo ? T("查看封面原图", "View original cover") : T("查看原图", "View original");
+  $("lborig").hidden = !!p.nolink || !(p.vorig || p.liveOrig || p.back || origUrl(p));
+  $("lborig").href = p.vorig || p.liveOrig || p.back || origUrl(p);
+  $("lborig").textContent = (p.vorig || p.liveOrig) ? T("查看原始影片", "View original video") : p.isVideo ? T("查看封面原图", "View original cover") : T("查看原图", "View original");
   const alt = altUrl(p);
   $("lbalt").hidden = true; // 微博图床防盗链，外站无法载入，先隐藏（见 tools/NOTES.md）
   $("lbalt").href = alt;
