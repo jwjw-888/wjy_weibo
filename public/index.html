@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-title" content="谨言微博">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="data-size" content="46119,1531475">
-<meta name="site-build" content="2026-12-21-57">
+<meta name="site-build" content="2026-12-21-58">
 <style>
 /* Layout: Weibo-style feed — profile card on top, filter tabs, white post cards with action bar */
 :root{
@@ -377,8 +377,8 @@ function picsHtml(o) {
   // 大管家备份过的贴文：「查看原图」连到大管家那条微博
   if (o.backup) for (let i = 0; i < items.length; i++) items[i] = {...items[i], back: o.backup};
   // Live 图原档是影片：「查看原图」改「查看原始影片」连 R2 原始 mov（完整网址，GitHub Pages 也能连）。
-  // 少数 mov 尚未存进 R2 的（2026-12-21 逐张核对：仅「初夏加载中」两张），先连网站上的 mp4，mov 补存后从名单移除即可。
-  const liveMovMissing = new Set(["000Z3K4ngx08DgrLoWYT0f0f01008Rnd0k01", "001mrnRvgx08DgrOpvMj0f0f01008A5P0k01"]);
+  // 若有 mov 尚未存进 R2 的，把 fid 放进名单先连网站上的 mp4，mov 补存后移除即可（2026-12-21「初夏加载中」两张已补存，名单清空）。
+  const liveMovMissing = new Set([]);
   for (let i = 0; i < items.length; i++) if (items[i].live) {
     const fid = items[i].live.split("/").pop().replace(/\.mp4$/, "");
     items[i] = {...items[i], liveOrig: liveMovMissing.has(fid) ? items[i].live : "https://wjy-weibo.jwjw888.workers.dev/r2-live/" + fid + ".mov"};
