@@ -16,8 +16,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="谨言微博">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="data-size" content="46119,1531397">
-<meta name="site-build" content="2026-12-21-56">
+<meta name="data-size" content="46119,1531475">
+<meta name="site-build" content="2026-12-21-57">
 <style>
 /* Layout: Weibo-style feed — profile card on top, filter tabs, white post cards with action bar */
 :root{
@@ -399,7 +399,7 @@ function picsHtml(o) {
   const wurl = (o.video && o.video.watch) || (o.via && o.via.url);
   const vnote = wurl && items.some(p => p.isVideo)
     ? `<div class="vnote">${T("点封面可到 ", "Tap the cover to watch the video on ")}<a href="${esc(wurl)}" target="_blank" rel="noopener noreferrer">@${esc((o.via && o.via.user) || "盐圈大管家")}</a>${T(" 的微博观看视频", "'s Weibo")}</div>`
-    : items.some(p => p.isVideo) ? `<div class="vnote">${items.some(p => !p.isVideo) ? T("带播放键的是视频，", "Items with a play button are videos. ") : ""}${T("视频未存档，仅保存封面", "Video not archived — cover only")}${vt ? T("（" + esc(vt) + "）", " (" + esc(vt) + ")") : ""}</div>` : "";
+    : items.some(p => p.isVideo && !p.vsrc) ? `<div class="vnote">${items.some(p => !p.isVideo) ? T("带播放键的是视频，", "Items with a play button are videos. ") : ""}${T("视频未存档，仅保存封面", "Video not archived — cover only")}${vt ? T("（" + esc(vt) + "）", " (" + esc(vt) + ")") : ""}</div>` : "";
   return `<div class="pics ${cls}${items.some(p => p.isVideo) ? " vid" : ""}">${cells}</div>${vnote}`;
 }
 
@@ -572,13 +572,13 @@ function openLb(g, i) { lbItems = gallery[g]; lbIdx = i; showLb(); $("lb").hidde
 function showLb() {
   const p = lbItems[lbIdx];
   const v = $("lbvid");
-  if (p.live) { $("lbimg").hidden = true; v.hidden = false; v.poster = "thumbs/" + p.src; v.src = p.live; v.muted = true; v.play().catch(() => {}); }
+  if (p.live || p.vsrc) { $("lbimg").hidden = true; v.hidden = false; v.poster = "thumbs/" + p.src; v.src = p.live || p.vsrc; v.muted = !!p.live; v.loop = !!p.live; v.play().catch(() => {}); }
   else { v.pause(); v.removeAttribute("src"); v.hidden = true; $("lbimg").hidden = false; $("lbimg").src = "thumbs/" + p.src; }
   $("lbmsg").hidden = true; $("lbalt").textContent = T("备用原图", "Backup original");
   $("lbn").textContent = lbItems.length > 1 ? `${lbIdx + 1} / ${lbItems.length}` : "";
-  $("lborig").hidden = !!p.nolink || !(p.liveOrig || p.back || origUrl(p));
-  $("lborig").href = p.liveOrig || p.back || origUrl(p);
-  $("lborig").textContent = p.liveOrig ? T("查看原始影片", "View original video") : p.isVideo ? T("查看封面原图", "View original cover") : T("查看原图", "View original");
+  $("lborig").hidden = !!p.nolink || !(p.vsrc || p.liveOrig || p.back || origUrl(p));
+  $("lborig").href = p.vsrc || p.liveOrig || p.back || origUrl(p);
+  $("lborig").textContent = (p.vsrc || p.liveOrig) ? T("查看原始影片", "View original video") : p.isVideo ? T("查看封面原图", "View original cover") : T("查看原图", "View original");
   const alt = altUrl(p);
   $("lbalt").hidden = true; // 微博图床防盗链，外站无法载入，先隐藏（见 tools/NOTES.md）
   $("lbalt").href = alt;

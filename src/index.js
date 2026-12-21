@@ -11,7 +11,7 @@ async function loadAllow(env, request) {
   const map = new Map();
   for (const p of data.posts) {
     for (const q of [p, p.rt].filter(Boolean)) {
-      for (const x of q.pics || []) { if (x.orig && !x.nolink) map.set(x.src, x.orig); if (x.custom) map.set(x.src, "custom"); }
+      for (const x of q.pics || []) { if (x.orig && !x.nolink) map.set(x.src, x.orig); if (x.custom) map.set(x.src, "custom"); if (x.vsrc) map.set(x.vsrc.replace(/^https:\/\/[^/]+\/r2-video\//, "video/"), "custom"); }
       if (q.video && q.video.coverOrig) map.set(q.video.cover, q.video.coverOrig);
     }
   }
@@ -179,10 +179,17 @@ export default {
       if (map.get(key) !== "custom") return json({key, status: "not-allowed"}, 403);
       const obj = await env.BUCKET.get("staging/" + slot);
       if (!obj) return json({status: "staging-empty"}, 404);
-      const ct = key.endsWith(".webp") ? "image/webp" : key.endsWith(".png") ? "image/png" : "image/jpeg";
+      const ct = key.endsWith(".mp4") ? "video/mp4" : key.endsWith(".webp") ? "image/webp" : key.endsWith(".png") ? "image/png" : "image/jpeg";
       await env.BUCKET.put(key, obj.body, {httpMetadata: {contentType: ct}});
       await env.BUCKET.delete("staging/" + slot);
       return json({key, status: "saved"});
+    }
+    if (url.pathname.startsWith("/r2-video/") && request.method === "GET") {
+      const key = "video/" + url.pathname.slice("/r2-video/".length);
+      if (!/^video\/[A-Za-z0-9]+\.mp4$/.test(key)) return json({error: "bad key"}, 400);
+      const obj = await env.BUCKET.get(key);
+      if (!obj) return json({key, status: "missing"}, 404);
+      return new Response(obj.body, {headers: {"content-type": "video/mp4"}});
     }
     if (url.pathname.startsWith("/r2-live/") && request.method === "GET") {
       const key = "live/" + url.pathname.slice("/r2-live/".length);
