@@ -1739,7 +1739,10 @@
         {
           "src": "cover/4c35efacly1ifmwv2z5zkj20u0190wg6.jpg",
           "orig": "https://wx1.sinaimg.cn/orj480/4c35efacly1ifmwv2z5zkj20u0190wg6.jpg",
-          "isVideo": true
+          "isVideo": true,
+          "vsrc": "https://wjy-weibo.jwjw888.workers.dev/r2-video/RbbQgioFj.mp4",
+          "vorig": "https://wjy-weibo.jwjw888.workers.dev/r2-video/RbbQgioFj.mp4",
+          "dur": 13
         },
         {
           "src": "img/4c35efacgy1ifmwsx5hajj21191jwh9k.jpg",
